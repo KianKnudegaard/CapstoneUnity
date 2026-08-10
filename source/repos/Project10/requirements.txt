@@ -1,0 +1,71 @@
+===============================================================
+  Project 10: Environment Mapping, Parallax Mapping, Bump Mapping
+  Software Requirements & Run Instructions
+===============================================================
+
+AUTHOR  : Kian Knudegaard
+COURSE  : [Course Name / Number]
+DATE    : [Submission Date]
+
+---------------------------------------------------------------
+SOFTWARE REQUIREMENTS
+---------------------------------------------------------------
+  - Windows 10/11
+  - CMake 3.20+
+  - vcpkg (https://github.com/microsoft/vcpkg)
+  - C++17 compiler (MSVC 2022)
+  - OpenGL 3.3+
+
+vcpkg packages required:
+  glfw3, glad, glm
+  Install: cd C:\Users\kianj\vcpkg && .\vcpkg install glfw3 glad glm
+
+NOTE: No external image loading library is required.
+      Brick texture (Bump-Picture.jpg) and height map (Bump-Map.jpg)
+      are pre-converted to embedded C++ headers at build time:
+        src/brick_tex_data.h
+        src/bump_map_data.h
+
+---------------------------------------------------------------
+BUILD INSTRUCTIONS
+---------------------------------------------------------------
+  Option A — Visual Studio 2022:
+    Open the Project10 folder. VS detects CMakePresets.json.
+    Select "windows-default" preset if prompted.
+    Build -> Build All
+
+  Option B — Command line:
+    cmake -B build -S . ^
+      -DCMAKE_TOOLCHAIN_FILE="C:/Users/kianj/vcpkg/scripts/buildsystems/vcpkg.cmake"
+    cmake --build build --config Debug
+
+---------------------------------------------------------------
+RUNNING
+---------------------------------------------------------------
+  Run Project10.exe from the build output directory.
+
+---------------------------------------------------------------
+CAMERA CONTROLS
+---------------------------------------------------------------
+  Right Arrow           — slide camera +X
+  Left Arrow            — slide camera -X
+  Up Arrow              — slide camera +Y
+  Down Arrow            — slide camera -Y
+  Shift + Up Arrow      — slide camera +Z (move in)
+  Shift + Down Arrow    — slide camera -Z (move out)
+  Ctrl  + Up Arrow      — pitch -2 degrees
+  Ctrl  + Down Arrow    — pitch +2 degrees
+  Ctrl  + Right Arrow   — yaw +2 degrees
+  Ctrl  + Left Arrow    — yaw -2 degrees
+  <                     — roll +2 degrees
+  >                     — roll -2 degrees
+  R                     — reset camera to default
+  ESC                   — quit
+
+---------------------------------------------------------------
+SCENE OBJECTS
+---------------------------------------------------------------
+  Floor    — procedural checkerboard (no texture)
+  Sphere   — environment mapping (reflective sky gradient)
+  Cube     — parallax mapping (brick texture with depth illusion)
+  Cylinder — bump mapping (brick texture with perturbed normals)
